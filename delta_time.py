@@ -45,6 +45,10 @@ class delta_time:
         self.s = self.t_dict['s']
         
         self.rationalised_time_string = f"{self.h}h{self.m}m{self.s}s"
+
+    def to_seconds(self):
+        return (self.t_dict['m'] + self.t_dict['h']*60) * 60 + self.t_dict['s']
+
     def __repr__(self):
         return self.rationalised_time_string    # TODO make the __str__ so that the 61s -> 1m1s and not 0h1m1s
     def __eq__(self, other):
